@@ -71,7 +71,7 @@ The images are available in various _variants_ and _versions_. The PostgreSQL/Po
 !!! info
     Depending on the base image variant and version, different versions of PostGIS dependencies (e.g. geos, gdal, proj, sfcgal) are shipped in the base images. Make sure to check the [official PostGIS Docker](https://hub.docker.com/r/postgis/postgis){target="blank"} page for details, if you have specific version requirements.
 
-    The `latest` tag always points to the most recent PostgreSQL and PostGIS versions (currently `18-3.7`), e.g. `latest-alpine` :material-arrow-right: `18-3.7-5.2.0-alpine`. For 3DCityDB `v4`, the most recent image is `17-3.5-4.4.0-alpine`.
+    The `latest` tag always points to the most recent PostgreSQL and PostGIS versions (currently `19-3.7`), e.g. `latest-alpine` :material-arrow-right: `19-3.7-5.2.0-alpine`. For 3DCityDB `v4`, the most recent image is `17-3.5-4.4.0-alpine`.
 
 The `edge` images are automatically built and published on every push to the _master_ branch of the [3DCityDB Github repository](https://github.com/3dcitydb/3dcitydb){target="blank"} using the latest stable version of the base images. The `latest` and _release_ image versions are only built when a new release is published on Github. The `latest` tag will point to the most recent release version using the latest base image version.
 
@@ -430,7 +430,7 @@ The configuration of the PostgreSQL database has significant impact on performan
     === "Linux"
 
         ``` bash hl_lines="4-20"
-        docker run -d -i -t --name citydb -p 5432:5342 \
+        docker run -d -i -t --name citydb -p 5432:5432 \
         -e SRID=25832 \
         -e POSTGRES_PASSWORD=changeMe \
         3dcitydb/3dcitydb-pg postgres \
@@ -455,7 +455,7 @@ The configuration of the PostgreSQL database has significant impact on performan
     === "Windows CMD"
 
         ``` bat hl_lines="4-20"
-        docker run -d -i -t --name citydb -p 5432:5342 ^
+        docker run -d -i -t --name citydb -p 5432:5432 ^
         -e SRID=25832 ^
         -e POSTGRES_PASSWORD=changeMe ^
         3dcitydb/3dcitydb-pg postgres ^
@@ -514,7 +514,7 @@ max_parallel_maintenance_workers = 4
 === "Linux"
 
     ``` bash hl_lines="2 7 23"
-    docker run -d -i -t --name citydb -p 5432:5342 \
+    docker run -d -i -t --name citydb -p 5432:5432 \
         --shm-size=8g \
         -e SRID=25832 \
         -e POSTGRES_PASSWORD=changeMe \
@@ -542,7 +542,7 @@ max_parallel_maintenance_workers = 4
 === "Windows CMD"
 
     ``` bash hl_lines="2 7 23"
-    docker run -d -i -t --name citydb -p 5432:5342 ^
+    docker run -d -i -t --name citydb -p 5432:5432 ^
         --shm-size=8g ^
         -e SRID=25832 ^
         -e POSTGRES_PASSWORD=changeMe ^

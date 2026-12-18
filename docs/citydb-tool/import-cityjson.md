@@ -20,7 +20,7 @@ citydb import cityjson [OPTIONS] <file>...
 ## Options
 
 The `import cityjson` command inherits global options from the main [`citydb`](cli.md) command and general import,
-metadata, filter, and database connection options from its parent [`import`](import.md) command. Additionally, it provides CityJSON
+metadata, filter, ID list, and database connection options from its parent [`import`](import.md) command. Additionally, it provides CityJSON
 format-specific import options.
 
 ### Global options
@@ -58,6 +58,12 @@ For more details on the metadata options and usage hints, see [here](import.md#m
 --8<-- "docs/citydb-tool/includes/import-filter-options.md"
 
 For more details on the filter options and usage hints, see [here](import.md#filter-options).
+
+### ID list options
+
+--8<-- "docs/citydb-tool/includes/import-id-list-options.md"
+
+For more details on the ID list options and usage hints, see [here](import.md#id-list-options).
 
 ### Database connection options
 
@@ -113,6 +119,8 @@ object has geometry in several refined LoDs of the same CityGML LoD, only one of
 The `--lod-mapping` option selects a specific refined LoD for a CityGML LoD, for example `2=2.1`. The refined LoD must
 belong to the CityGML LoD, so `2=1.2` is ignored with a warning. If a city object has no geometry in the given refined LoD,
 the mapping strategy is used for this city object instead.
+
+Both options can be combined. `--lod-mapping` sets the refined LoD for the CityGML LoDs it names, and `--lod-mapping-strategy` applies to all other CityGML LoDs. For example, `--lod-mapping=2=2.1 --lod-mapping-strategy=minimum` uses `2.1` for LoD 2 and the lowest refined LoD for all other LoDs.
 
 === "Linux"
 
